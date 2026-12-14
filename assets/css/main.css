@@ -350,21 +350,6 @@ code {
   display: flex;
   justify-content: center;
   scrollbar-width: none;
-  position: relative;
-  perspective: 900px;
-}
-
-.cathedral-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 52% 48% at var(--mx, 68%) var(--my, 28%),
-    rgba(150, 126, 232, 0.14),
-    transparent 70%
-  );
-  animation: midnight-aura 8s ease-in-out infinite;
 }
 
 .cathedral-stage::-webkit-scrollbar,
@@ -381,66 +366,30 @@ code {
   white-space: pre;
   text-align: left;
   user-select: none;
-  text-shadow: 0 0 8px rgba(160, 150, 200, 0.14);
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 280ms ease-out, filter 280ms ease;
-  animation: cathedral-breathe 9s ease-in-out infinite;
-  will-change: transform, filter;
+  text-shadow: 0 0 8px rgba(160, 150, 200, 0.12);
 }
 
 .cat-cross {
   color: #bfaaff;
-  animation: cross-pulse 4.5s ease-in-out infinite;
+  animation: cross-blink 2.8s ease-in-out infinite;
 }
 
 .cat-moon {
-  color: #f0eeff;
-  animation: moon-glow 6s ease-in-out infinite;
+  color: #c8c6d8;
+  text-shadow: 0 0 12px rgba(210, 208, 240, 0.25);
 }
 
 .cat-cloud {
-  color: #7c7896;
-  animation: mist-drift 7s ease-in-out infinite;
+  color: #555366;
 }
 
 .cat-star {
-  color: #e2dbff;
-  text-shadow: 0 0 10px rgba(190, 175, 255, 0.7);
-  animation: twinkle var(--twinkle-dur, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  color: #b7b0d6;
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 0.28; text-shadow: 0 0 4px rgba(190, 175, 255, 0.3); }
-  50%      { opacity: 1;    text-shadow: 0 0 12px rgba(215, 200, 255, 0.95); }
-}
-
-@keyframes cross-pulse {
-  0%, 100% { color: #a792eb; text-shadow: 0 0 8px rgba(138, 114, 224, 0.45); }
-  50%      { color: #d6c8ff; text-shadow: 0 0 18px rgba(180, 158, 255, 0.95); }
-}
-
-@keyframes moon-glow {
-  0%, 100% { color: #dcd9f2; text-shadow: 0 0 12px rgba(210, 206, 255, 0.35); }
-  50%      { color: #ffffff; text-shadow: 0 0 22px rgba(235, 232, 255, 0.72); }
-}
-
-@keyframes mist-drift {
-  0%, 100% { opacity: 0.42; }
-  50%      { opacity: 0.82; }
-}
-
-@keyframes midnight-aura {
-  0%, 84%, 100% { opacity: 0.55; }
-  87%           { opacity: 1; }
-  89%           { opacity: 0.65; }
-  91%           { opacity: 0.95; }
-}
-
-@keyframes cathedral-breathe {
-  0%, 84%, 100% { filter: brightness(1); }
-  87%           { filter: brightness(1.32) drop-shadow(0 0 14px rgba(162, 142, 230, 0.38)); }
-  89%           { filter: brightness(1.04); }
-  91%           { filter: brightness(1.22) drop-shadow(0 0 10px rgba(162, 142, 230, 0.28)); }
+@keyframes cross-blink {
+  0%, 100% { opacity: 0.3; text-shadow: none; }
+  50%      { opacity: 1;   text-shadow: 0 0 12px rgba(180, 158, 255, 0.85); }
 }
 
 /* ==========================================================================
@@ -558,18 +507,13 @@ code {
   }
 }
 
-/* Glitch / error burst when face blur disappears (reveal) or reappears (hide) */
+/* Glitch / error burst focused strictly on the face blur mask */
 .profile-portrait.blur-glitch-out .face-blur-mask {
   animation: blur-error-out 360ms steps(2, end) forwards;
 }
 
 .profile-portrait.blur-glitch-in .face-blur-mask {
   animation: blur-error-in 360ms steps(2, end) forwards;
-}
-
-.profile-portrait.blur-glitch-out img,
-.profile-portrait.blur-glitch-in img {
-  animation: portrait-error-flash 320ms steps(2, end);
 }
 
 @keyframes blur-error-out {
@@ -646,14 +590,6 @@ code {
     background: transparent;
     box-shadow: none;
   }
-}
-
-@keyframes portrait-error-flash {
-  0%   { filter: contrast(1.05) brightness(0.96); }
-  25%  { filter: contrast(1.45) brightness(1.12) hue-rotate(-14deg); transform: translateX(-2px); }
-  55%  { filter: contrast(1.3) brightness(0.92) hue-rotate(12deg); transform: translateX(2px); }
-  80%  { filter: contrast(1.18) brightness(1.04); transform: translateX(-1px); }
-  100% { filter: none; transform: translateX(0); }
 }
 
 .dossier-body {
