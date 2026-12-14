@@ -526,6 +526,31 @@ code {
   line-height: 1.5;
 }
 
+.glitch-name {
+  display: inline-block;
+  position: relative;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.glitch-name.is-alias {
+  color: var(--accent-bright);
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+.glitch-name.is-glitching {
+  color: #f4f2ff;
+  text-shadow: -2px 0 #ff2a6d, 2px 0 #7b68b8;
+  animation: text-peel-glitch 95ms steps(2, end) infinite;
+}
+
+@keyframes text-peel-glitch {
+  0%   { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+  25%  { transform: translate(-2px, 1px) skewX(-6deg); opacity: 0.85; }
+  50%  { transform: translate(2px, -1px) skewX(5deg); opacity: 0.95; }
+  75%  { transform: translate(-1px, 0) skewX(-3deg); opacity: 0.78; }
+  100% { transform: translate(1px, 1px) skewX(2deg); opacity: 1; }
+}
+
 .typing-cursor {
   display: inline-block;
   color: var(--accent-bright);

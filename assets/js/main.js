@@ -25,46 +25,105 @@
     });
   }
 
-  // 2. Typing intro animation ("Hello, my name is Arya Putra Bahari" <-> "shitodcy")
-  const typedEl = document.getElementById('typed-intro');
-  if (typedEl) {
-    const phrases = ['Hello, my name is Arya Putra Bahari', 'shitodcy'];
+  // 2. Typing intro + glitch/peel morph ("Arya Putra Bahari" -> glitch/corrupt -> "shitodcy")
+  const prefixEl = document.getElementById('typed-prefix');
+  const nameEl = document.getElementById('typed-name');
+  if (prefixEl && nameEl) {
+    const prefixText = 'Hello, my name is ';
+    const realName = 'Arya Putra Bahari';
+    const aliasName = 'shitodcy';
+    const glitchChars = '!@#$%^&*+/:;<>?~01░▒▓';
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReduced) {
-      let phraseIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
+      const randChar = () => glitchChars[Math.floor(Math.random() * glitchChars.length)];
 
-      const tick = () => {
-        const current = phrases[phraseIndex];
+      // Glitch/peel transition from source text -> target text
+      const glitchMorph = (fromText, toText, toIsAlias, onDone) => {
+        nameEl.classList.add('is-glitching');
+        const totalFrames = 18;
+        let frame = 0;
 
-        if (!isDeleting) {
-          charIndex += 1;
-          typedEl.textContent = current.slice(0, charIndex);
+        const step = () => {
+          frame += 1;
+          const progress = frame / totalFrames;
 
-          if (charIndex === current.length) {
-            isDeleting = true;
-            setTimeout(tick, 2000);
-            return;
+          if (progress < 0.45) {
+            // Phase 1: corrupt & peel away characters from the end of fromText
+            const peelRatio = progress / 0.45;
+            const keepLen = Math.max(
+              toText.length,
+              Math.round(fromText.length - (fromText.length - toText.length) * peelRatio)
+            );
+            let out = '';
+            for (let i = 0; i < keepLen; i += 1) {
+              const ch = fromText[i] || '';
+              if (ch === ' ') {
+                out += Math.random() < peelRatio ? randChar() : ' ';
+              } else {
+                out += Math.random() < (0.35 + peelRatio * 0.65) ? randChar() : ch;
+              }
+            }
+            nameEl.textContent = out;
+          } else {
+            // Phase 2: resolve corrupted glyphs left-to-right into toText
+            const resolveRatio = (progress - 0.45) / 0.55;
+            const lockedCount = Math.floor(resolveRatio * toText.length);
+            let out = '';
+            for (let i = 0; i < toText.length; i += 1) {
+              if (i < lockedCount) {
+                out += toText[i];
+              } else {
+                out += toText[i] === ' ' ? ' ' : randChar();
+              }
+            }
+            nameEl.textContent = out;
           }
-          setTimeout(tick, 75);
+
+          if (frame < totalFrames) {
+            setTimeout(step, 48);
+          } else {
+            nameEl.textContent = toText;
+            nameEl.classList.remove('is-glitching');
+            nameEl.classList.toggle('is-alias', toIsAlias);
+            if (onDone) onDone();
+          }
+        };
+
+        step();
+      };
+
+      const startMorphLoop = () => {
+        setTimeout(() => {
+          glitchMorph(realName, aliasName, true, () => {
+            setTimeout(() => {
+              glitchMorph(aliasName, realName, false, startMorphLoop);
+            }, 2600);
+          });
+        }, 1800);
+      };
+
+      // Initial typing of "Hello, my name is " then "Arya Putra Bahari"
+      prefixEl.textContent = '';
+      nameEl.textContent = '';
+      let pIdx = 0;
+      let nIdx = 0;
+
+      const typeInitial = () => {
+        if (pIdx < prefixText.length) {
+          pIdx += 1;
+          prefixEl.textContent = prefixText.slice(0, pIdx);
+          setTimeout(typeInitial, 55);
+        } else if (nIdx < realName.length) {
+          nIdx += 1;
+          nameEl.textContent = realName.slice(0, nIdx);
+          setTimeout(typeInitial, 70);
         } else {
-          charIndex -= 1;
-          typedEl.textContent = current.slice(0, charIndex);
-
-          if (charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            setTimeout(tick, 400);
-            return;
-          }
-          setTimeout(tick, 40);
+          startMorphLoop();
         }
       };
 
-      typedEl.textContent = '';
-      setTimeout(tick, 350);
+      setTimeout(typeInitial, 300);
     }
   }
 
