@@ -517,16 +517,32 @@ code {
   gap: 1rem;
 }
 
+.dossier-typing {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.04em;
+  min-height: 1.65em;
+  line-height: 1.5;
+}
+
+.typing-cursor {
+  display: inline-block;
+  color: var(--accent-bright);
+  font-weight: 700;
+  margin-left: 1px;
+  animation: cursor-blink 0.85s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 .dossier-bio {
   color: var(--text-primary);
   font-size: 0.86rem;
   line-height: 1.7;
-}
-
-.dossier-quote {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  font-style: italic;
 }
 
 .status-panel {

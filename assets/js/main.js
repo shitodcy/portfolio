@@ -25,7 +25,50 @@
     });
   }
 
-  // 2. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
+  // 2. Typing intro animation ("Hello, my name is Arya Putra Bahari" <-> "shitodcy")
+  const typedEl = document.getElementById('typed-intro');
+  if (typedEl) {
+    const phrases = ['Hello, my name is Arya Putra Bahari', 'shitodcy'];
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReduced) {
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      const tick = () => {
+        const current = phrases[phraseIndex];
+
+        if (!isDeleting) {
+          charIndex += 1;
+          typedEl.textContent = current.slice(0, charIndex);
+
+          if (charIndex === current.length) {
+            isDeleting = true;
+            setTimeout(tick, 2000);
+            return;
+          }
+          setTimeout(tick, 75);
+        } else {
+          charIndex -= 1;
+          typedEl.textContent = current.slice(0, charIndex);
+
+          if (charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            setTimeout(tick, 400);
+            return;
+          }
+          setTimeout(tick, 40);
+        }
+      };
+
+      typedEl.textContent = '';
+      setTimeout(tick, 350);
+    }
+  }
+
+  // 3. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
   const portrait = document.querySelector('.profile-portrait');
   if (portrait) {
     portrait.addEventListener('click', (e) => {
