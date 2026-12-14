@@ -1305,22 +1305,6 @@ a.channel-val:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cat-star,
-  .cat-cross,
-  .cat-moon,
-  .cat-cloud,
-  .ascii-cathedral,
-  .cathedral-stage::before {
-    animation: none;
-    opacity: 0.85;
-  }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 ::selection {
   background: var(--accent-bright);
   color: var(--bg-void);

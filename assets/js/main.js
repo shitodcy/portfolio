@@ -33,10 +33,8 @@
     const realName = 'Arya Putra Bahari';
     const aliasName = 'shitodcy';
     const glitchChars = '!@#$%^&*+/:;<>?~01░▒▓';
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!prefersReduced) {
-      const randChar = () => glitchChars[Math.floor(Math.random() * glitchChars.length)];
+    const randChar = () => glitchChars[Math.floor(Math.random() * glitchChars.length)];
 
       // Glitch/peel transition from source text -> target text
       const glitchMorph = (fromText, toText, toIsAlias, onDone) => {
@@ -124,7 +122,6 @@
       };
 
       setTimeout(typeInitial, 300);
-    }
   }
 
   // 3. Profile face blur reveal/hide with glitch error burst (desktop hover + mobile tap)
