@@ -127,35 +127,12 @@
     }
   }
 
-  // 3. Tap-to-reveal face blur + glitch/error burst on desktop hover & mobile tap
+  // 3. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
   const portrait = document.querySelector('.profile-portrait');
   if (portrait) {
-    let errorTimer = null;
-    const triggerPortraitError = () => {
-      portrait.classList.remove('is-error');
-      void portrait.offsetWidth; // restart CSS animation cleanly
-      portrait.classList.add('is-error');
-      clearTimeout(errorTimer);
-      errorTimer = setTimeout(() => {
-        portrait.classList.remove('is-error');
-      }, 380);
-    };
-
-    // Desktop hover reveal -> trigger error glitch burst
-    portrait.addEventListener('mouseenter', () => {
-      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        triggerPortraitError();
-      }
-    });
-
-    // Mobile / touch tap reveal -> toggle revealed & trigger error glitch burst
     portrait.addEventListener('click', (e) => {
       e.stopPropagation();
-      const willReveal = !portrait.classList.contains('revealed');
       portrait.classList.toggle('revealed');
-      if (willReveal) {
-        triggerPortraitError();
-      }
     });
 
     document.addEventListener('click', (e) => {
@@ -173,19 +150,6 @@
       },
       { passive: true }
     );
-  }
-
-  // 4. Interactive tap glitch burst on Gothic Cathedral (mobile & desktop)
-  const cathedral = document.querySelector('.ascii-cathedral');
-  if (cathedral) {
-    let catTimer = null;
-    cathedral.addEventListener('click', () => {
-      cathedral.classList.add('is-glitching');
-      clearTimeout(catTimer);
-      catTimer = setTimeout(() => {
-        cathedral.classList.remove('is-glitching');
-      }, 420);
-    });
   }
 
   // 3. Project category filtering
@@ -235,5 +199,43 @@
     );
 
     sections.forEach((sec) => observer.observe(sec));
+  }
+  // 6. Living Gothic Cathedral effects (staggered star twinkle + subtle cursor tilt & aura)
+  const cathedralStage = document.querySelector('.cathedral-stage');
+  const cathedralPre = document.querySelector('.ascii-cathedral');
+  if (cathedralStage && cathedralPre) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Give each star an organic random twinkle rhythm
+    cathedralPre.querySelectorAll('.cat-star').forEach((star) => {
+      const dur = (2.2 + Math.random() * 3.4).toFixed(2);
+      const delay = (-Math.random() * 4).toFixed(2);
+      star.style.setProperty('--twinkle-dur', `${dur}s`);
+      star.style.setProperty('--twinkle-delay', `${delay}s`);
+    });
+
+    // Subtle 3D tilt & moonlight aura following cursor on pointer-fine devices
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!prefersReduced && canHover) {
+      cathedralStage.addEventListener('mousemove', (e) => {
+        const rect = cathedralStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const tiltY = ((nx - 0.5) * 6).toFixed(2);
+        const tiltX = ((0.5 - ny) * 4).toFixed(2);
+
+        cathedralPre.style.setProperty('--tilt-x', `${tiltX}deg`);
+        cathedralPre.style.setProperty('--tilt-y', `${tiltY}deg`);
+        cathedralStage.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+        cathedralStage.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+      });
+
+      cathedralStage.addEventListener('mouseleave', () => {
+        cathedralPre.style.setProperty('--tilt-x', '0deg');
+        cathedralPre.style.setProperty('--tilt-y', '0deg');
+        cathedralStage.style.setProperty('--mx', '68%');
+        cathedralStage.style.setProperty('--my', '28%');
+      });
+    }
   }
 })();
