@@ -489,15 +489,24 @@ code {
   transition: opacity 260ms ease;
 }
 
-.profile-portrait:hover .face-blur-mask,
 .profile-portrait.revealed .face-blur-mask {
   opacity: 0;
 }
 
-.profile-portrait:hover img,
 .profile-portrait.revealed img {
   filter: grayscale(0%) contrast(1.02) brightness(1);
   border-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-portrait:hover .face-blur-mask {
+    opacity: 0;
+  }
+
+  .profile-portrait:hover img {
+    filter: grayscale(0%) contrast(1.02) brightness(1);
+    border-color: var(--accent);
+  }
 }
 
 .dossier-body {

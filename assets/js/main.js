@@ -25,12 +25,29 @@
     });
   }
 
-  // 2. Tap-to-reveal face blur on mobile / touch devices
+  // 2. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
   const portrait = document.querySelector('.profile-portrait');
   if (portrait) {
-    portrait.addEventListener('click', () => {
+    portrait.addEventListener('click', (e) => {
+      e.stopPropagation();
       portrait.classList.toggle('revealed');
     });
+
+    document.addEventListener('click', (e) => {
+      if (portrait.classList.contains('revealed') && !portrait.contains(e.target)) {
+        portrait.classList.remove('revealed');
+      }
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (portrait.classList.contains('revealed')) {
+          portrait.classList.remove('revealed');
+        }
+      },
+      { passive: true }
+    );
   }
 
   // 3. Project category filtering
