@@ -573,35 +573,41 @@ code {
 .status-panel {
   border: 1px dashed var(--border-dotted);
   background: var(--bg-void);
-  padding: 0.85rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  padding: 0.9rem 1.1rem;
 }
 
 .status-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.4rem;
 }
 
 .status-line {
+  display: grid;
+  grid-template-columns: 58px auto 1fr;
+  gap: 0.55rem;
+  align-items: baseline;
   font-size: 0.74rem;
   letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.status-key {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.status-sep {
+  color: var(--text-dim);
+}
+
+.status-val {
   color: var(--text-primary);
 }
 
 .status-active {
   color: #9e8ce0;
   font-weight: 600;
-}
-
-.goth-seal-svg {
-  display: block;
-  color: var(--accent-bright);
-  filter: drop-shadow(0 0 8px var(--accent-glow));
-  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1164,9 +1170,12 @@ a.channel-val:hover {
     grid-template-columns: 1fr;
   }
   .status-panel {
-    flex-direction: column;
-    text-align: center;
-    padding: 0.75rem;
+    padding: 0.8rem 0.85rem;
+  }
+  .status-line {
+    grid-template-columns: 52px auto 1fr;
+    gap: 0.4rem;
+    font-size: 0.7rem;
   }
   .timeline {
     padding: 1rem 0.95rem;
