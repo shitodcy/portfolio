@@ -161,6 +161,27 @@ code {
   letter-spacing: 0.16em;
 }
 
+.nav-toggle {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  background: transparent;
+  border: 1px dashed var(--border-dotted);
+  padding: 0.28rem 0.6rem;
+  cursor: pointer;
+  transition: color var(--ease-fast), border-color var(--ease-fast), background-color var(--ease-fast);
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  color: var(--bg-void);
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  font-weight: 700;
+}
+
 .nav-links {
   list-style: none;
   display: flex;
@@ -213,6 +234,7 @@ code {
 
 .section {
   padding: 2rem 0;
+  scroll-margin-top: 3.75rem;
 }
 
 /* ==========================================================================
@@ -467,11 +489,13 @@ code {
   transition: opacity 260ms ease;
 }
 
-.profile-portrait:hover .face-blur-mask {
+.profile-portrait:hover .face-blur-mask,
+.profile-portrait.revealed .face-blur-mask {
   opacity: 0;
 }
 
-.profile-portrait:hover img {
+.profile-portrait:hover img,
+.profile-portrait.revealed img {
   filter: grayscale(0%) contrast(1.02) brightness(1);
   border-color: var(--accent);
 }
@@ -1019,8 +1043,55 @@ a.channel-val:hover {
 }
 
 @media (max-width: 720px) {
+  .nav-inner {
+    padding: 0.6rem 1rem;
+  }
+  .nav-toggle {
+    display: inline-block;
+  }
+  .nav-menu {
+    display: none;
+    width: 100%;
+    padding-top: 0.6rem;
+    margin-top: 0.25rem;
+    border-top: 1px dotted var(--border-dotted);
+  }
+  .nav-menu.open {
+    display: block;
+  }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem 0.5rem;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.35rem 0.4rem;
+    border: 1px dotted var(--border-subtle);
+    text-align: center;
+    font-size: 0.7rem;
+  }
+
+  .container {
+    padding: 0.75rem 0.6rem 1.75rem;
+  }
   .cathedral-frame {
-    padding: 1.5rem 1rem 1.5rem;
+    padding: 1rem 0.9rem 1.25rem;
+  }
+  .section {
+    padding: 1.35rem 0;
+  }
+  .hero {
+    padding-top: 0.25rem;
+    padding-bottom: 0.75rem;
+  }
+  .ascii-cathedral {
+    font-size: clamp(0.24rem, 1.32vw, 0.48rem);
+    letter-spacing: 0.02em;
+  }
+  .box-title {
+    font-size: clamp(0.64rem, 2.8vw, 0.82rem);
+    letter-spacing: 0.14em;
   }
   .dossier-grid {
     grid-template-columns: 1fr;
@@ -1028,6 +1099,14 @@ a.channel-val:hover {
   .dossier-emblem {
     border-right: none;
     border-bottom: 1px dashed var(--border-dotted);
+    padding: 1.25rem 1rem;
+  }
+  .profile-portrait {
+    max-width: 188px;
+    cursor: pointer;
+  }
+  .dossier-body {
+    padding: 1.15rem 1rem;
   }
   .projects-grid,
   .cert-grid,
@@ -1037,6 +1116,21 @@ a.channel-val:hover {
   .status-panel {
     flex-direction: column;
     text-align: center;
+    padding: 0.75rem;
+  }
+  .timeline {
+    padding: 1rem 0.95rem;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .timeline-marker {
+    display: none;
+  }
+  .cert-head {
+    flex-direction: column;
+    gap: 0.2rem;
   }
   .channel-row {
     grid-template-columns: 1fr;
@@ -1047,20 +1141,25 @@ a.channel-val:hover {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 420px) {
   .domains-grid {
     grid-template-columns: 1fr;
   }
   .domain-card {
     border-right: none;
     border-bottom: 1px dashed var(--border-dotted);
+    padding: 1.15rem 0.85rem;
   }
   .domain-card:last-child {
     border-bottom: none;
   }
   .section-heading {
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
+    font-size: 0.76rem;
+    letter-spacing: 0.13em;
+  }
+  .ornament-divider {
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
   }
 }
 

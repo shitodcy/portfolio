@@ -2,7 +2,38 @@
 (function () {
   'use strict';
 
-  // 1. Project category filtering
+  // 1. Mobile collapsible navigation menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.textContent = isOpen ? '[ CLOSE ]' : '[ MENU ]';
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.textContent = '[ MENU ]';
+        }
+      });
+    });
+  }
+
+  // 2. Tap-to-reveal face blur on mobile / touch devices
+  const portrait = document.querySelector('.profile-portrait');
+  if (portrait) {
+    portrait.addEventListener('click', () => {
+      portrait.classList.toggle('revealed');
+    });
+  }
+
+  // 3. Project category filtering
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -28,8 +59,7 @@
     });
   });
 
-  // 2. Active nav link highlighting on scroll
-  const navLinks = document.querySelectorAll('.nav-links a');
+  // 4. Active nav link highlighting on scroll
   const sections = Array.from(navLinks)
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);

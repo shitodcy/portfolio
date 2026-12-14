@@ -8,18 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=2">
 </head>
 <body>
 
   <!-- Ambient CRT & Dotted Night-Sky Backdrop -->
   <div class="void-bg" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-<!-- Minimal Gothic Terminal Navigation -->
+
+  <!-- Minimal Gothic Terminal Navigation -->
   <header class="site-nav" role="banner">
     <div class="nav-inner">
       <a href="#hero" class="nav-brand"><span class="accent">+</span> @SHITODCY</a>
-      <nav aria-label="Primary Navigation">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">[ MENU ]</button>
+      <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#dossier">[ PROFILE ]</a></li>
           <li><a href="#domains">[ DOMAINS ]</a></li>
@@ -614,6 +616,6 @@
     </div>
   </main>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
