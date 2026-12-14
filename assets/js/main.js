@@ -127,17 +127,38 @@
     }
   }
 
-  // 3. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
+  // 3. Profile face blur reveal/hide with glitch error burst (desktop hover + mobile tap)
   const portrait = document.querySelector('.profile-portrait');
   if (portrait) {
+    let glitchTimer = null;
+    const triggerBlurGlitch = (direction) => {
+      portrait.classList.remove('blur-glitch-out', 'blur-glitch-in');
+      void portrait.offsetWidth; // restart CSS animation cleanly
+      portrait.classList.add(direction === 'out' ? 'blur-glitch-out' : 'blur-glitch-in');
+      clearTimeout(glitchTimer);
+      glitchTimer = setTimeout(() => {
+        portrait.classList.remove('blur-glitch-out', 'blur-glitch-in');
+      }, 380);
+    };
+
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (canHover) {
+      portrait.addEventListener('mouseenter', () => triggerBlurGlitch('out'));
+      portrait.addEventListener('mouseleave', () => triggerBlurGlitch('in'));
+    }
+
     portrait.addEventListener('click', (e) => {
       e.stopPropagation();
-      portrait.classList.toggle('revealed');
+      const willReveal = !portrait.classList.contains('revealed');
+      portrait.classList.toggle('revealed', willReveal);
+      triggerBlurGlitch(willReveal ? 'out' : 'in');
     });
 
     document.addEventListener('click', (e) => {
       if (portrait.classList.contains('revealed') && !portrait.contains(e.target)) {
         portrait.classList.remove('revealed');
+        triggerBlurGlitch('in');
       }
     });
 
@@ -146,6 +167,7 @@
       () => {
         if (portrait.classList.contains('revealed')) {
           portrait.classList.remove('revealed');
+          triggerBlurGlitch('in');
         }
       },
       { passive: true }
