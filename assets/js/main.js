@@ -127,12 +127,35 @@
     }
   }
 
-  // 3. Tap-to-reveal face blur on mobile / touch devices (auto re-blur on outside tap or scroll)
+  // 3. Tap-to-reveal face blur + glitch/error burst on desktop hover & mobile tap
   const portrait = document.querySelector('.profile-portrait');
   if (portrait) {
+    let errorTimer = null;
+    const triggerPortraitError = () => {
+      portrait.classList.remove('is-error');
+      void portrait.offsetWidth; // restart CSS animation cleanly
+      portrait.classList.add('is-error');
+      clearTimeout(errorTimer);
+      errorTimer = setTimeout(() => {
+        portrait.classList.remove('is-error');
+      }, 380);
+    };
+
+    // Desktop hover reveal -> trigger error glitch burst
+    portrait.addEventListener('mouseenter', () => {
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        triggerPortraitError();
+      }
+    });
+
+    // Mobile / touch tap reveal -> toggle revealed & trigger error glitch burst
     portrait.addEventListener('click', (e) => {
       e.stopPropagation();
+      const willReveal = !portrait.classList.contains('revealed');
       portrait.classList.toggle('revealed');
+      if (willReveal) {
+        triggerPortraitError();
+      }
     });
 
     document.addEventListener('click', (e) => {
@@ -150,6 +173,19 @@
       },
       { passive: true }
     );
+  }
+
+  // 4. Interactive tap glitch burst on Gothic Cathedral (mobile & desktop)
+  const cathedral = document.querySelector('.ascii-cathedral');
+  if (cathedral) {
+    let catTimer = null;
+    cathedral.addEventListener('click', () => {
+      cathedral.classList.add('is-glitching');
+      clearTimeout(catTimer);
+      catTimer = setTimeout(() => {
+        cathedral.classList.remove('is-glitching');
+      }, 420);
+    });
   }
 
   // 3. Project category filtering
